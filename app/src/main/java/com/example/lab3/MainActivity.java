@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
+import android.util.Patterns;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -46,7 +46,10 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "Nom et Email sont obligatoires.", Toast.LENGTH_SHORT).show();
                 return; // stoppe l'envoi
             }
-
+            if (!Patterns.EMAIL_ADDRESS.matcher(sEMAILL).matches()) {
+                Toast.makeText(this, "Email invalide.", Toast.LENGTH_SHORT).show();
+                return;
+            }
             // Build an explicit Intent
             Intent i = new Intent(MainActivity.this, SECONDActivity.class);
 
